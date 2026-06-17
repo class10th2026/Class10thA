@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vivekanand Shishu Kunj - Class 10th A</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js">
+    </script>
+    <style>
+        /* same as before – keep all styles */
+        :root {
+            --bg: #050507;
+            --bg2: #0a0a0f;
+            --sidebar-bg: rgba(15, 15, 20, 0.6);
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-muted: #8f8f9a;
+            --accent1: #6e00ff;
+            --accent2: #00f0ff;
+            --accent3: #ff006e;
+            --success: #00ff88;
+            --warning: #ffb800;
+            --danger: #ff3b3b;
+            --glass-blur: 20px;
+        }
+
+        .light-theme {
+            --bg: #f0f2f5;
+            --bg2: #e4e6eb;
+            --sidebar-bg: rgba(255, 255, 255, 0.7);
+            --card-bg: rgba(255, 255, 255, 0.6);
+            --card-border: rgba(0, 0, 0, 0.08);
+            --text-main: #1c1e21;
+            --text-muted: #65676b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent1);
+            border-radius: 10px;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float 10s infinite ease-in-out;
+        }
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent1);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: var(--accent2);
+            bottom: -150px;
+            right: -150px;
+            animation-delay: -5s;
+        }
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent3);
+            top: 50%;
+            left: 50%;
+            animation-delay: -2.5s;
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translate(50px, -50px) scale(1.1);
+                opacity: 0.4;
+            }
+            50% {
+                transform: translate(-30px, 30px) scale(0.9);
+                opacity: 0.2;
+            }
+            75% {
+                transform: translate(40px, 40px) scale(1.05);
+                opacity: 0.35;
+            }
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: drift linear infinite;
+        }
+
+        @keyframes drift {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(20px);
+                opacity: 0;
+            }
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border-right: 1px solid var(--card-border);
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 100;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--card-border);
+            text-align: center;
+        }
+
+        .sidebar-header h2 {
+            font-size: 14px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent2), var(--accent1));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-header p {
+            font-size: 10px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-header .teacher-name {
+            font-size: 11px;
+            color: var(--accent2);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+            margin-bottom: 2px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(110, 0, 255, 0.2), rgba(0, 240, 255, 0.1));
+            color: var(--accent2);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+        }
+
+        .nav-item i {
+            width: 20px;
+            margin-right: 12px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .menu-btn {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 200;
+            background: var(--card-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .page-title span {
+            background: linear-gradient(135deg, var(--accent2), var(--accent1));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent1), var(--accent3));
+            box-shadow: 0 4px 15px rgba(110, 0, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00b86b, var(--success));
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.2);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #b80000, var(--danger));
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #b87a00, var(--warning));
+            box-shadow: 0 4px 15px rgba(255, 184, 0, 0.2);
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 11px;
+            border-radius: 8px;
+        }
+
+        .btn-xs {
+            padding: 3px 8px;
+            font-size: 10px;
+            border-radius: 6px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .stat-card.students::before { background: var(--accent1); }
+        .stat-card.present::before { background: var(--success); }
+        .stat-card.absent::before { background: var(--danger); }
+        .stat-card.percent::before { background: var(--accent2); }
+        .stat-card.homework::before { background: var(--warning); }
+        .stat-card.copies::before { background: var(--accent3); }
+        .stat-card.notices::before { background: #00b8ff; }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card.students .stat-icon { background: rgba(110,0,255,0.2); color: var(--accent1); }
+        .stat-card.present .stat-icon { background: rgba(0,255,136,0.2); color: var(--success); }
+        .stat-card.absent .stat-icon { background: rgba(255,59,59,0.2); color: var(--danger); }
+        .stat-card.percent .stat-icon { background: rgba(0,240,255,0.2); color: var(--accent2); }
+        .stat-card.homework .stat-icon { background: rgba(255,184,0,0.2); color: var(--warning); }
+        .stat-card.copies .stat-icon { background: rgba(255,0,110,0.2); color: var(--accent3); }
+        .stat-card.notices .stat-icon { background: rgba(0,184,255,0.2); color: #00b8ff; }
+
+        .stat-value {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-sub {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent2);
+            box-shadow: 0 0 0 3px rgba(0,240,255,0.1);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238f8f9a' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 10px 14px;
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        td {
+            padding: 10px 14px;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+
+        tr:hover td {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .badge {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-success { background: rgba(0,255,136,0.15); color: var(--success); }
+        .badge-danger { background: rgba(255,59,59,0.15); color: var(--danger); }
+        .badge-warning { background: rgba(255,184,0,0.15); color: var(--warning); }
+        .badge-info { background: rgba(0,240,255,0.15); color: var(--accent2); }
+        .badge-primary { background: rgba(110,0,255,0.15); color: var(--accent1); }
+        .badge-fee-paid { background: rgba(0,255,136,0.15); color: var(--success); }
+        .badge-fee-pending { background: rgba(255,59,59,0.15); color: var(--danger); }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg2);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 30px;
+            width: 100%;
+            max-width: 560px;
+            animation: slideUp 0.3s ease-out;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-content.wide {
+            max-width: 720px;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-close {
+            background: none; border: none;
+            color: var(--text-muted);
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .att-toggle {
+            display: flex; gap: 5px;
+        }
+
+        .att-btn {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--card-border);
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .att-btn.present-active { background: rgba(0,255,136,0.2); color: var(--success); border-color: var(--success); }
+        .att-btn.absent-active { background: rgba(255,59,59,0.2); color: var(--danger); border-color: var(--danger); }
+
+        .file-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px; border-radius: 12px;
+            background: rgba(0,0,0,0.2);
+            margin-top: 10px;
+        }
+
+        .file-item i { font-size: 24px; color: var(--accent2); }
+
+        .profile-card {
+            display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start;
+        }
+
+        .profile-avatar {
+            flex: 0 0 120px; text-align: center;
+        }
+
+        .profile-avatar img {
+            width: 120px; height: 120px; border-radius: 50%;
+            object-fit: cover; border: 4px solid var(--accent2);
+            box-shadow: 0 0 30px rgba(0,240,255,0.15);
+            background: var(--bg2);
+        }
+
+        .profile-avatar .avatar-placeholder {
+            width: 120px; height: 120px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent1), var(--accent3));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 48px; font-weight: 700; color: #fff;
+            border: 4px solid var(--accent2);
+            box-shadow: 0 0 30px rgba(110,0,255,0.2);
+        }
+
+        .profile-info {
+            flex: 1; min-width: 200px;
+        }
+
+        .profile-info h3 {
+            font-size: 22px; font-weight: 700; margin-bottom: 4px;
+            background: linear-gradient(135deg, var(--accent2), var(--accent1));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .profile-info .roll-badge {
+            display: inline-block;
+            background: rgba(0,240,255,0.15);
+            color: var(--accent2);
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .profile-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 20px;
+            margin-top: 12px;
+        }
+
+        .profile-detail-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 8px 12px;
+            background: rgba(0,0,0,0.15);
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+        }
+
+        .profile-detail-item i {
+            width: 18px; color: var(--accent2); font-size: 14px;
+        }
+
+        .profile-detail-item .label {
+            font-size: 10px; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 0.3px;
+            margin-right: 4px;
+        }
+
+        .profile-detail-item .value {
+            font-size: 13px; font-weight: 500;
+            word-break: break-word;
+        }
+
+        .profile-detail-item.full {
+            grid-column: 1 / -1;
+        }
+
+        .profile-actions {
+            display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;
+        }
+
+        .notice-item {
+            padding: 14px 18px;
+            border-radius: 12px;
+            background: rgba(0,184,255,0.05);
+            border-left: 4px solid var(--accent2);
+            margin-bottom: 12px;
+        }
+
+        .notice-item .notice-title {
+            font-weight: 600; font-size: 15px; margin-bottom: 4px;
+        }
+
+        .notice-item .notice-body {
+            font-size: 13px; color: var(--text-muted);
+        }
+
+        .notice-item .notice-meta {
+            font-size: 10px; color: var(--text-muted);
+            margin-top: 6px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .fee-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .fee-stat-box {
+            text-align: center;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(0,0,0,0.15);
+            border: 1px solid var(--card-border);
+        }
+
+        .fee-stat-box .num {
+            font-size: 22px; font-weight: 700;
+        }
+
+        .fee-stat-box .lbl {
+            font-size: 10px; color: var(--text-muted); text-transform: uppercase;
+        }
+
+        .fee-stat-box.paid .num { color: var(--success); }
+        .fee-stat-box.pending .num { color: var(--danger); }
+        .fee-stat-box.total .num { color: var(--accent2); }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); }
+            .main-content { margin-left: 0; }
+            .menu-btn { display: flex !important; }
+            .stats-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+            .profile-detail-grid { grid-template-columns: 1fr; }
+            .profile-card { flex-direction: column; align-items: center; }
+            .profile-info { width: 100%; }
+            .modal-content { padding: 20px; }
+            .charts-grid { max-width: 100%; }
+        }
+
+        .text-center { text-align: center; }
+        .mt-10 { margin-top: 10px; }
+        .mb-10 { margin-bottom: 10px; }
+        .flex-wrap { display: flex; flex-wrap: wrap; gap: 10px; }
+        .gap-5 { gap: 5px; }
+        .items-center { align-items: center; }
+        .w-full { width: 100%; }
+        .justify-center { justify-content: center; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="particles" id="particles"></div>
+
+    <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2 id="sidebar-school-name">Vivekanand Shishu Kunj</h2>
+                <p id="sidebar-address">NTPC Tanda, Ambedkar Nagar</p>
+                <div class="teacher-name" id="sidebar-teacher">👩‍🏫 Reena I. Gh</div>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-item active" onclick="navigate('dashboard')"><i class="fas fa-th-large"></i> Dashboard</div>
+                <div class="nav-item" onclick="navigate('students')"><i class="fas fa-user-graduate"></i> Students</div>
+                <div class="nav-item" onclick="navigate('attendance')"><i class="fas fa-clipboard-check"></i> Attendance</div>
+                <div class="nav-item" onclick="navigate('homework')"><i class="fas fa-book-open"></i> Homework</div>
+                <div class="nav-item" onclick="navigate('notices')"><i class="fas fa-bullhorn"></i> Notices</div>
+                <div class="nav-item" onclick="navigate('copies')"><i class="fas fa-copy"></i> Copy Checking</div>
+                <div class="nav-item" onclick="navigate('fee')"><i class="fas fa-coins"></i> Fee Management</div>
+                <div class="nav-item" onclick="navigate('submissions')"><i class="fas fa-upload"></i> Submissions</div>
+                <div class="nav-item" onclick="navigate('reports')"><i class="fas fa-chart-bar"></i> Reports</div>
+                <div class="nav-item" onclick="navigate('calendar')"><i class="fas fa-calendar-alt"></i> Calendar</div>
+                <div class="nav-item" onclick="navigate('notifications')"><i class="fas fa-bell"></i> Notifications <span id="notif-count" style="margin-left:auto;background:var(--accent3);color:white;padding:2px 6px;border-radius:10px;font-size:10px;display:none;">0</span></div>
+                <div class="nav-item" onclick="navigate('settings')"><i class="fas fa-cog"></i> Settings</div>
+            </nav>
+            <div style="padding: 20px; text-align: center; border-top: 1px solid var(--card-border);">
+                <p style="font-size: 10px; color: var(--text-muted); line-height: 1.5;" id="sidebar-footer">Class 10th A<br />Monitor: Ansh Patel</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content">
+            <!-- Injected via JS -->
+        </main>
+    </div>
+
+    <!-- Universal Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content" id="modal-body">
+            <!-- Injected via JS -->
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // DATA INITIALIZATION & LOCAL STORAGE
+        // ============================================================
+        const DB_KEY = 'vsk_class_app_v5';
+        let DB = {};
+
+        const defaultStudents = [
+            "Ansh Patel", "Aarav Sharma", "Vivaan Gupta", "Aditya Singh", "Vihaan Verma",
+            "Arjun Yadav", "Sai Reddy", "Aryan Kumar", "Rohan Mishra", "Kabir Joshi",
+            "Priya Pandey", "Ananya Dubey", "Diya Agarwal", "Myra Jain", "Aadya Tiwari",
+            "Ishaan Sarkar", "Krishna Nair", "Dev Chauhan", "Harsh Malhotra", "Karan Bhat",
+            "Riya Das", "Sneha Pillai", "Nisha Mehta", "Pooja Rathore", "Simran Kaur",
+            "Tushar Banerjee", "Nakul Roy", "Rahul Saxena", "Vicky Rana", "Amit Desai",
+            "Pragya Thakur", "Shruti Bhatnagar", "Kavya Hegde", "Lakshmi Iyer", "Suman Rao",
+            "Nikhil Chatterjee", "Raj Patil", "Manish Soni", "Suresh Negi", "Deepak Trivedi"
+        ];
+
+        function initDB() {
+            let stored = localStorage.getItem(DB_KEY);
+            if (stored) {
+                DB = JSON.parse(stored);
+                DB.students = DB.students.map(s => ({
+                    ...s,
+                    dob: s.dob || '',
+                    motherName: s.motherName || '',
+                    fatherName: s.fatherName || '',
+                    address: s.address || '',
+                    mobile: s.mobile || '',
+                    profilePic: s.profilePic || '',
+                    classSection: s.classSection || '10th A'
+                }));
+                if (!DB.settings) DB.settings = {};
+                if (!DB.notices) DB.notices = [];
+                if (!DB.calendarEvents) DB.calendarEvents = [];
+                if (!DB.copyCheck) {
+                    DB.copyCheck = {
+                        "Mathematics": { checked: [], pending: [] },
+                        "Science": { checked: [], pending: [] },
+                        "English": { checked: [], pending: [] },
+                        "Hindi": { checked: [], pending: [] },
+                        "Social Science": { checked: [], pending: [] },
+                        "Computer": { checked: [], pending: [] }
+                    };
+                }
+                // Remove any feeRecords with amount; we'll store only status
+                if (DB.feeRecords) {
+                    // Convert to new format: { "studentId-month": { status: 'paid'|'pending' } }
+                    // But we'll just keep as is but remove amount if present
+                    Object.keys(DB.feeRecords).forEach(key => {
+                        if (DB.feeRecords[key].amount !== undefined) {
+                            delete DB.feeRecords[key].amount;
+                        }
+                    });
+                } else {
+                    DB.feeRecords = {};
+                }
+                saveDB();
+            } else {
+                DB = {
+                    students: defaultStudents.map((name, i) => ({
+                        id: i + 1,
+                        roll: i + 1,
+                        name: name,
+                        isMonitor: i === 0,
+                        dob: '',
+                        motherName: '',
+                        fatherName: '',
+                        address: '',
+                        mobile: '',
+                        profilePic: '',
+                        classSection: '10th A'
+                    })),
+                    attendance: {},
+                    homework: [],
+                    notices: [],
+                    copyCheck: {
+                        "Mathematics": { checked: [], pending: [] },
+                        "Science": { checked: [], pending: [] },
+                        "English": { checked: [], pending: [] },
+                        "Hindi": { checked: [], pending: [] },
+                        "Social Science": { checked: [], pending: [] },
+                        "Computer": { checked: [], pending: [] }
+                    },
+                    feeRecords: {}, // key: "studentId-month" (month: YYYY-MM) -> { status: 'paid'|'pending' }
+                    submissions: [],
+                    calendarEvents: [],
+                    notifications: [],
+                    settings: {
+                        theme: 'dark',
+                        schoolName: 'Vivekanand Shishu Kunj Sr. Sec. School',
+                        address: 'NTPC Tanda, Ambedkar Nagar',
+                        className: '10th A',
+                        teacher: 'Reena I. Gh',
+                        monitor: 'Ansh Patel'
+                    }
+                };
+                saveDB();
+            }
+            updateSidebar();
+        }
+
+        function saveDB() {
+            localStorage.setItem(DB_KEY, JSON.stringify(DB));
+            updateSidebar();
+        }
+
+        // ============================================================
+        // SIDEBAR UPDATE
+        // ============================================================
+        function updateSidebar() {
+            const s = DB.settings;
+            const nameEl = document.getElementById('sidebar-school-name');
+            const addrEl = document.getElementById('sidebar-address');
+            const teacherEl = document.getElementById('sidebar-teacher');
+            const footerEl = document.getElementById('sidebar-footer');
+            if (nameEl) nameEl.textContent = s.schoolName || 'Vivekanand Shishu Kunj';
+            if (addrEl) addrEl.textContent = s.address || 'NTPC Tanda, Ambedkar Nagar';
+            if (teacherEl) teacherEl.textContent = '👩‍🏫 ' + (s.teacher || 'Reena I. Gh');
+            if (footerEl) {
+                footerEl.innerHTML =
+                    `Class ${s.className || '10th A'}<br />Monitor: ${s.monitor || 'Ansh Patel'}`;
+            }
+            const greeting = document.querySelector('.page-title');
+            if (greeting && currentView === 'dashboard') {
+                const span = greeting.querySelector('span');
+                if (span) {
+                    span.textContent = s.teacher || 'Ms. Reena';
+                }
+            }
+        }
+
+        // ============================================================
+        // PARTICLES
+        // ============================================================
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                p.style.animationDelay = Math.random() * 10 + 's';
+                p.style.opacity = Math.random() * 0.5 + 0.1;
+                container.appendChild(p);
+            }
+        }
+
+        // ============================================================
+        // NAVIGATION
+        // ============================================================
+        let currentView = 'dashboard';
+        let charts = {};
+
+        function navigate(view) {
+            currentView = view;
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            const items = document.querySelectorAll('.nav-item');
+            items.forEach(el => {
+                const onclick = el.getAttribute('onclick');
+                if (onclick && onclick.includes(`'${view}'`)) {
+                    el.classList.add('active');
+                }
+            });
+            renderView();
+            if (window.innerWidth < 768) toggleSidebar(false);
+        }
+
+        window.navigate = function(view) {
+            currentView = view;
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            const items = document.querySelectorAll('.nav-item');
+            items.forEach(el => {
+                const onclick = el.getAttribute('onclick');
+                if (onclick && onclick.includes(`'${view}'`)) {
+                    el.classList.add('active');
+                }
+            });
+            renderView();
+            if (window.innerWidth < 768) toggleSidebar(false);
+        };
+
+        function toggleSidebar(forceState) {
+            const sb = document.getElementById('sidebar');
+            if (forceState === false) {
+                sb.classList.remove('active');
+            } else {
+                sb.classList.toggle('active');
+            }
+        }
+
+        // ============================================================
+        // MODAL
+        // ============================================================
+        function openModal(html, wide = false) {
+            const body = document.getElementById('modal-body');
+            body.innerHTML = html;
+            if (wide) body.classList.add('wide');
+            else body.classList.remove('wide');
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.getElementById('modal-body').classList.remove('wide');
+        }
+
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // ============================================================
+        // NOTIFICATIONS
+        // ============================================================
+        function addNotification(msg) {
+            DB.notifications.unshift({ msg, time: new Date().toLocaleString() });
+            if (DB.notifications.length > 20) DB.notifications.pop();
+            updateNotifBadge();
+            saveDB();
+        }
+
+        function updateNotifBadge() {
+            const c = document.getElementById('notif-count');
+            if (DB.notifications.length > 0) {
+                c.style.display = 'inline';
+                c.textContent = DB.notifications.length;
+            } else {
+                c.style.display = 'none';
+            }
+        }
+
+        // ============================================================
+        // RENDER ROUTER
+        // ============================================================
+        function renderView() {
+            Object.values(charts).forEach(c => c.destroy());
+            charts = {};
+            const mc = document.getElementById('main-content');
+            switch (currentView) {
+                case 'dashboard': renderDashboard(mc); break;
+                case 'students': renderStudents(mc); break;
+                case 'attendance': renderAttendance(mc); break;
+                case 'homework': renderHomework(mc); break;
+                case 'notices': renderNotices(mc); break;
+                case 'copies': renderCopies(mc); break;
+                case 'fee': renderFee(mc); break;
+                case 'submissions': renderSubmissions(mc); break;
+                case 'reports': renderReports(mc); break;
+                case 'calendar': renderCalendar(mc); break;
+                case 'notifications': renderNotifications(mc); break;
+                case 'settings': renderSettings(mc); break;
+                default: renderDashboard(mc);
+            }
+            updateSidebar();
+        }
+
+        // ============================================================
+        // DASHBOARD (no fee stat)
+        // ============================================================
+        function renderDashboard(el) {
+            const today = new Date().toISOString().split('T')[0];
+            const attToday = DB.attendance[today] || {};
+            const present = Object.values(attToday).filter(v => v === 'present').length;
+            const absent = Object.values(attToday).filter(v => v === 'absent').length;
+            const attPercent = DB.students.length > 0 ? ((present / DB.students.length) * 100).toFixed(0) : 0;
+
+            const hwCompleted = DB.homework.filter(h => h.status === 'Completed').length;
+            const hwTotal = DB.homework.length;
+
+            let totalCopies = 0, checkedCopies = 0;
+            Object.values(DB.copyCheck).forEach(sub => {
+                totalCopies += sub.checked.length + sub.pending.length;
+                checkedCopies += sub.checked.length;
+            });
+            const cpPercent = totalCopies > 0 ? ((checkedCopies / totalCopies) * 100).toFixed(0) : 0;
+
+            const noticeCount = DB.notices.length;
+            const teacherName = DB.settings.teacher || 'Ms. Reena';
+
+            el.innerHTML = `
+                    <div class="page-header">
+                        <div class="page-title">Welcome Back, <span>${teacherName}</span></div>
+                        <div style="color:var(--text-muted); font-size:13px;"><i class="far fa-calendar-alt"></i> ${new Date().toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' })}</div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card students" onclick="navigate('students')">
+                            <div class="stat-icon"><i class="fas fa-users"></i></div>
+                            <div class="stat-value">${DB.students.length}</div>
+                            <div class="stat-label">Total Students</div>
+                        </div>
+                        <div class="stat-card present" onclick="navigate('attendance')">
+                            <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+                            <div class="stat-value">${present}</div>
+                            <div class="stat-label">Present Today</div>
+                            <div class="stat-sub">${attPercent}% attendance</div>
+                        </div>
+                        <div class="stat-card absent" onclick="navigate('attendance')">
+                            <div class="stat-icon"><i class="fas fa-user-times"></i></div>
+                            <div class="stat-value">${absent}</div>
+                            <div class="stat-label">Absent Today</div>
+                        </div>
+                        <div class="stat-card homework" onclick="navigate('homework')">
+                            <div class="stat-icon"><i class="fas fa-tasks"></i></div>
+                            <div class="stat-value">${hwCompleted}/${hwTotal}</div>
+                            <div class="stat-label">Homework Done</div>
+                        </div>
+                        <div class="stat-card copies" onclick="navigate('copies')">
+                            <div class="stat-icon"><i class="fas fa-check-double"></i></div>
+                            <div class="stat-value">${cpPercent}%</div>
+                            <div class="stat-label">Copies Checked</div>
+                            <div class="stat-sub">${checkedCopies}/${totalCopies}</div>
+                        </div>
+                        <div class="stat-card notices" onclick="navigate('notices')">
+                            <div class="stat-icon"><i class="fas fa-bullhorn"></i></div>
+                            <div class="stat-value">${noticeCount}</div>
+                            <div class="stat-label">Active Notices</div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="glass-card">
+                            <div class="card-title">📊 Weekly Attendance Overview</div>
+                            <canvas id="attChart" height="220"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <div class="card-title">📢 Recent Notices</div>
+                            <button class="btn btn-secondary btn-sm" onclick="navigate('notices')"><i class="fas fa-arrow-right"></i> View All</button>
+                        </div>
+                        ${DB.notices.slice(0,4).map(n => `
+                            <div class="notice-item" style="border-left-color:var(--accent2);margin-bottom:8px;padding:10px 14px;">
+                                <div class="notice-title" style="font-size:13px;">${n.title}</div>
+                                <div class="notice-body" style="font-size:12px;">${n.content.length > 80 ? n.content.slice(0,80)+'...' : n.content}</div>
+                                <div class="notice-meta" style="font-size:9px;margin-top:4px;">${n.date}</div>
+                            </div>
+                        `).join('') || '<p style="color:var(--text-muted);font-size:13px;text-align:center;padding:10px 0;">No notices posted yet.</p>'}
+                    </div>
+                `;
+
+            const days = [];
+            const presData = [];
+            const absData = [];
+            for (let i = 6; i >= 0; i--) {
+                let d = new Date();
+                d.setDate(d.getDate() - i);
+                const ds = d.toISOString().split('T')[0];
+                days.push(d.toLocaleDateString('en-US', { weekday: 'short' }));
+                const a = DB.attendance[ds] || {};
+                presData.push(Object.values(a).filter(v => v === 'present').length);
+                absData.push(Object.values(a).filter(v => v === 'absent').length);
+            }
+
+            const ctx1 = document.getElementById('attChart').getContext('2d');
+            charts.attChart = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: days,
+                    datasets: [
+                        { label: 'Present', data: presData, backgroundColor: 'rgba(0, 255, 136, 0.5)', borderRadius: 5 },
+                        { label: 'Absent', data: absData, backgroundColor: 'rgba(255, 59, 59, 0.5)', borderRadius: 5 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { labels: { color: '#8f8f9a', boxWidth: 12, font: { size: 10 } } } },
+                    scales: {
+                        x: { ticks: { color: '#8f8f9a', font: { size: 9 } }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                        y: { ticks: { color: '#8f8f9a', font: { size: 9 } }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                    }
+                }
+            });
+
+            updateSidebar();
+        }
+
+        // ============================================================
+        // STUDENTS
+        // ============================================================
+        function renderStudents(el) {
+            el.innerHTML = `
+                    <div class="page-header">
+                        <div class="page-title">Student <span>Management</span></div>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                            <input type="text" id="search-student" class="form-control" placeholder="Search by name/roll..." style="width:200px;" onkeyup="filterStudents()">
+                            <button class="btn btn-primary" onclick="openStudentModal()"><i class="fas fa-plus"></i> Add Student</button>
+                        </div>
+                    </div>
+                    <div class="glass-card">
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Roll</th><th>Name</th><th>Class</th><th>Role</th><th>Actions</th></tr></thead>
+                                <tbody id="student-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            renderStudentRows();
+        }
+
+        function renderStudentRows(filter = '') {
+            const tbody = document.getElementById('student-tbody');
+            if (!tbody) return;
+            let studs = DB.students;
+            if (filter) studs = studs.filter(s => s.name.toLowerCase().includes(filter.toLowerCase()) || s.roll.toString().includes(filter));
+
+            tbody.innerHTML = studs.map(s => `
+                    <tr>
+                        <td><span style="color:var(--accent2);font-weight:700;">${s.roll}</span></td>
+                        <td>
+                            <div style="display:flex;align-items:center;gap:10px;">
+                                ${s.profilePic ? `<img src="${s.profilePic}" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--accent2);">` :
+                                `<div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent1),var(--accent3));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;">${s.name.charAt(0)}</div>`}
+                                ${s.name}
+                            </div>
+                        </td>
+                        <td><span class="badge badge-primary">${s.classSection || '10th A'}</span></td>
+                        <td>${s.isMonitor ? '<span class="badge badge-warning">Monitor</span>' : '<span class="badge badge-info">Student</span>'}</td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm" onclick="viewStudentProfile(${s.id})" title="View Profile"><i class="fas fa-eye"></i></button>
+                            <button class="btn btn-secondary btn-sm" onclick="openStudentModal(${s.id})" title="Edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteStudent(${s.id})" title="Delete"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `).join('');
+        }
+
+        function filterStudents() {
+            renderStudentRows(document.getElementById('search-student').value);
+        }
+
+        function openStudentModal(id) {
+            const s = id ? DB.students.find(st => st.id === id) : {
+                id: '', name: '', roll: DB.students.length + 1, isMonitor: false,
+                dob: '', motherName: '', fatherName: '', address: '', mobile: '', profilePic: '', classSection: '10th A'
+            };
+            const isEdit = !!id;
+
+            openModal(`
+                    <div class="modal-header">
+                        <h3 style="font-size:18px;font-weight:700;">${isEdit ? 'Edit' : 'Add'} Student</h3>
+                        <button class="modal-close" onclick="closeModal()">&times;</button>
+                    </div>
+                    <form onsubmit="saveStudent(event, ${id || 'null'})">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                            <div class="form-group"><label>Roll Number</label><input type="number" class="form-control" id="s-roll" value="${s.roll}" required></div>
+                            <div class="form-group"><label>Full Name</label><input type="text" class="form-control" id="s-name" value="${s.name}" required></div>
+                        </div>
+                        <div class="form-group"><label>Class Section</label><input type="text" class="form-control" id="s-class" value="${s.classSection || '10th A'}" placeholder="e.g. 10th A"></div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                            <div class="form-group"><label>Date of Birth</label><input type="date" class="form-control" id="s-dob" value="${s.dob || ''}"></div>
+                            <div class="form-group"><label>Mobile Number</label><input type="text" class="form-control" id="s-mobile" value="${s.mobile || ''}" placeholder="Enter mobile"></div>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                            <div class="form-group"><label>Mother's Name</label><input type="text" class="form-control" id="s-mother" value="${s.motherName || ''}" placeholder="Mother's name"></div>
+                            <div class="form-group"><label>Father's Name</label><input type="text" class="form-control" id="s-father" value="${s.fatherName || ''}" placeholder="Father's name"></div>
+                        </div>
+                        <div class="form-group"><label>Address</label><input type="text" class="form-control" id="s-address" value="${s.address || ''}" placeholder="Full address"></div>
+
+                        <div class="form-group">
+                            <label>Profile Picture</label>
+                            <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+                                <div style="position:relative;width:80px;height:80px;border-radius:50%;overflow:hidden;border:2px solid var(--card-border);flex-shrink:0;background:var(--bg2);">
+                                    <img id="profile-preview" src="${s.profilePic || ''}" style="width:100%;height:100%;object-fit:cover;${s.profilePic ? '' : 'display:none;'}">
+                                    ${!s.profilePic ? `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:28px;font-weight:300;">📷</div>` : ''}
+                                </div>
+                                <div>
+                                    <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                                        <i class="fas fa-upload"></i> Upload
+                                        <input type="file" id="s-pic" accept="image/*" style="display:none;" onchange="previewProfilePic(event)">
+                                    </label>
+                                    <button type="button" class="btn btn-danger btn-sm" onclick="clearProfilePic()"><i class="fas fa-times"></i> Remove</button>
+                                    <div style="font-size:10px;color:var(--text-muted);margin-top:4px;">Max 1MB</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="display:flex;align-items:center;gap:10px;margin-top:10px;">
+                            <input type="checkbox" id="s-monitor" ${s.isMonitor ? 'checked' : ''}>
+                            <label for="s-monitor" style="margin:0;text-transform:none;font-size:14px;color:var(--text-main);">Class Monitor</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:20px;justify-content:center;">${isEdit ? 'Update' : 'Add'} Student</button>
+                    </form>
+                `, true);
+
+            window._tempProfilePic = s.profilePic || '';
+        }
+
+        function previewProfilePic(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 1048576) {
+                alert("File size exceeds 1MB. Please choose a smaller image.");
+                e.target.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const data = ev.target.result;
+                window._tempProfilePic = data;
+                const img = document.getElementById('profile-preview');
+                img.src = data;
+                img.style.display = 'block';
+                const parent = img.parentElement;
+                const placeholder = parent.querySelector('div:not(img)');
+                if (placeholder) placeholder.style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearProfilePic() {
+            window._tempProfilePic = '';
+            const img = document.getElementById('profile-preview');
+            img.src = '';
+            img.style.display = 'none';
+            const parent = img.parentElement;
+            const placeholder = parent.querySelector('div:not(img)');
+            if (placeholder) placeholder.style.display = 'flex';
+            document.getElementById('s-pic').value = '';
+        }
+
+        function saveStudent(e, id) {
+            e.preventDefault();
+            const roll = parseInt(document.getElementById('s-roll').value);
+            const name = document.getElementById('s-name').value.trim();
+            const classSection = document.getElementById('s-class').value.trim() || '10th A';
+            const dob = document.getElementById('s-dob').value || '';
+            const mobile = document.getElementById('s-mobile').value.trim();
+            const motherName = document.getElementById('s-mother').value.trim();
+            const fatherName = document.getElementById('s-father').value.trim();
+            const address = document.getElementById('s-address').value.trim();
+            const isMonitor = document.getElementById('s-monitor').checked;
+            const profilePic = window._tempProfilePic || '';
+
+            if (!name) { alert('Student name is required.'); return; }
+
+            if (id) {
+                const idx = DB.students.findIndex(s => s.id === id);
+                if (idx === -1) return;
+                DB.students[idx].roll = roll;
+                DB.students[idx].name = name;
+                DB.students[idx].classSection = classSection;
+                DB.students[idx].dob = dob;
+                DB.students[idx].mobile = mobile;
+                DB.students[idx].motherName = motherName;
+                DB.students[idx].fatherName = fatherName;
+                DB.students[idx].address = address;
+                DB.students[idx].isMonitor = isMonitor;
+                DB.students[idx].profilePic = profilePic;
+                addNotification(`Updated student: ${name}`);
+            } else {
+                const newId = DB.students.length > 0 ? Math.max(...DB.students.map(s => s.id)) + 1 : 1;
+                DB.students.push({
+                    id: newId, roll, name, classSection, dob, mobile,
+                    motherName, fatherName, address, isMonitor, profilePic
+                });
+                addNotification(`Added new student: ${name}`);
+            }
+
+            if (isMonitor) {
+                DB.students.forEach(s => { if (s.id !== (id || newId)) s.isMonitor = false; });
+                DB.settings.monitor = name;
+            }
+
+            saveDB();
+            closeModal();
+            renderView();
+        }
+
+        function deleteStudent(id) {
+            const s = DB.students.find(st => st.id === id);
+            if (!s) return;
+            if (confirm(`Delete ${s.name}? This action cannot be undone.`)) {
+                DB.students = DB.students.filter(st => st.id !== id);
+                // Remove fee records for this student
+                Object.keys(DB.feeRecords).forEach(key => {
+                    if (key.startsWith(`${id}-`)) delete DB.feeRecords[key];
+                });
+                addNotification(`Deleted student: ${s.name}`);
+                saveDB();
+                renderView();
+            }
+        }
+
+        function viewStudentProfile(id) {
+            const s = DB.students.find(st => st.id === id);
+            if (!s) return;
+            const initials = s.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+
+            openModal(`
+                    <div class="modal-header">
+                        <h3 style="font-size:18px;font-weight:700;">Student Profile</h3>
+                        <button class="modal-close" onclick="closeModal()">&times;</button>
+                    </div>
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            ${s.profilePic ? `<img src="${s.profilePic}" alt="${s.name}">` :
+                            `<div class="avatar-placeholder">${initials}</div>`}
+                            <div style="margin-top:8px;font-size:11px;color:var(--text-muted);">Roll #${s.roll}</div>
+                        </div>
+                        <div class="profile-info">
+                            <h3>${s.name}</h3>
+                            <span class="roll-badge"><i class="fas fa-graduation-cap"></i> ${s.classSection || '10th A'}</span>
+                            ${s.isMonitor ? '<span class="badge badge-warning" style="margin-left:8px;">Monitor</span>' : ''}
+
+                            <div class="profile-detail-grid">
+                                <div class="profile-detail-item"><i class="fas fa-calendar-alt"></i><span class="label">DOB</span><span class="value">${s.dob || '—'}</span></div>
+                                <div class="profile-detail-item"><i class="fas fa-phone"></i><span class="label">Mobile</span><span class="value">${s.mobile || '—'}</span></div>
+                                <div class="profile-detail-item"><i class="fas fa-female"></i><span class="label">Mother</span><span class="value">${s.motherName || '—'}</span></div>
+                                <div class="profile-detail-item"><i class="fas fa-male"></i><span class="label">Father</span><span class="value">${s.fatherName || '—'}</span></div>
+                                <div class="profile-detail-item full"><i class="fas fa-map-marker-alt"></i><span class="label">Address</span><span class="value">${s.address || '—'}</span></div>
+                            </div>
+
+                            <div class="profile-actions">
+                                <button class="btn btn-secondary btn-sm" onclick="closeModal();openStudentModal(${s.id})"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn btn-danger btn-sm" onclick="closeModal();deleteStudent(${s.id})"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                `, true);
+        }
+
+        // ============================================================
+        // ATTENDANCE
+        // ============================================================
+        function renderAttendance(el) {
+            const today = new Date().toISOString().split('T')[0];
+            el.innerHTML = `
+                    <div class="page-header">
+                        <div class="page-title">Mark <span>Attendance</span></div>
+                        <input type="date" id="att-date" class="form-control" style="width:180px;" value="${today}" onchange="renderAttendanceRows()">
+                    </div>
+                    <div class="glass-card">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+                            <div class="card-title">Student Attendance</div>
+                            <div style="display:flex;gap:10px;">
+                                <button class="btn btn-success btn-sm" onclick="markAll('present')"><i class="fas fa-check"></i> Present All</button>
+                                <button class="btn btn-danger btn-sm" onclick="markAll('absent')"><i class="fas fa-times"></i> Absent All</button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Roll</th><th>Name</th><th>Status</th></tr></thead>
+                                <tbody id="att-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" style="margin-top:20px;float:right;" onclick="saveAttendance()"><i class="fas fa-save"></i> Save Attendance</button>
+                `;
+            renderAttendanceRows();
+        }
+
+        function renderAttendanceRows() {
+            const d = document.getElementById('att-date').value;
+            const tbody = document.getElementById('att-tbody');
+            if (!d || !tbody) return;
+            const att = DB.attendance[d] || {};
+
+            tbody.innerHTML = DB.students.sort((a, b) => a.roll - b.roll).map(s => `
+                    <tr>
+                        <td>${s.roll}</td>
+                        <td>${s.name}</td>
+                        <td>
+                            <div class="att-toggle">
+                                <button class="att-btn ${att[s.id]==='' || !att[s.id] ? 'present-active' : (att[s.id]==='present'?'present-active':'')}" onclick="toggleAtt(${s.id}, 'present', this)">Present</button>
+                                <button class="att-btn ${att[s.id]==='absent'?'absent-active':''}" onclick="toggleAtt(${s.id}, 'absent', this)">Absent</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+        }
+
+        function toggleAtt(id, status, btn) {
+            const btns = btn.parentElement.querySelectorAll('.att-btn');
+            btns[0].classList.remove('present-active');
+            btns[1].classList.remove('absent-active');
+            if (status === 'present') btns[0].classList.add('present-active');
+            else btns[1].classList.add('absent-active');
+
+            const d = document.getElementById('att-date').value;
+            if (!DB.attendance[d]) DB.attendance[d] = {};
+            DB.attendance[d][id] = status;
+        }
+
+        function markAll(status) {
+            const d = document.getElementById('att-date').value;
+            if (!DB.attendance[d]) DB.attendance[d] = {};
+            DB.students.forEach(s => DB.attendance[d][s.id] = status);
+            renderAttendanceRows();
+        }
+
+        function saveAttendance() {
+            saveDB();
+            addNotification(`Attendance saved for ${document.getElementById('att-date').value}`);
+            renderView();
+        }
+
+        // ============================================================
+        // HOMEWORK
+        // ============================================================
+        function renderHomework(el) {
+            el.innerHTML = `
+                    <div class="page-header">
+                        <div class="page-title">Homework <span>Manager</span></div>
+                        <button class="btn btn-primary" onclick="openHwModal()"><i class="fas fa-plus"></i> Add Homework</button>
+                    </div>
+                    <div class="glass-card">
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Date</th><th>Subject</th><th>Title</th><th>Due Date</th><th>Status</th><th>Actions</th></tr></thead>
+                                <tbody>
+                                    ${DB.homework.map(h => `
+                                        <tr>
+                                            <td>${h.date}</td>
+                                            <td><span class="badge badge-info">${h.subject}</span></td>
+                                            <td>${h.title}</td>
+                                            <td>${h.due}</td>
+                                            <td><span class="badge ${h.status==='Completed'?'badge-success':'badge-warning'}">${h.status}</span></td>
+                                            <td>
+                                                <button class="btn btn-sm ${h.status==='Completed'?'btn-secondary':'btn-success'}" onclick="toggleHw(${h.id})">
+                                                    <i class="fas fa-${h.status==='Completed'?'undo':'check'}"></i>
+                                                </button>
+                                                <button class="btn btn-danger btn-sm" onclick="deleteHw(${h.id})"><i class="fas fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+        }
+
+        function openHwModal() {
+            openModal(`
+                    <div class="modal-header"><h3 style="font-size:18px;font-weight:700;">Add Homework</h3><button class="modal-close" onclick="closeModal()">&times;</button></div>
+                    <form onsubmit="saveHw(event)">
+                        <div class="form-group"><label>Subject</label>
+                            <select class="form-control" id="hw-subject" required>
+                                <option value="">Select Subject</option>
+                                ${Object.keys(DB.copyCheck).map(s => `<option>${s}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Title / Description</label><input type="text" class="form-control" id="hw-title" required></div>
+                        <div class="form-group"><label>Due Date</label><input type="date" class="form-control" id="hw-due" required></div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:20px;justify-content:center;">Save</button>
+                    </form>
+                `);
+        }
+
+        function saveHw(e) {
+            e.preventDefault();
+            const hw = {
+                id: Date.now(),
+                date: new Date().toISOString().split('T')[0],
+                subject: document.getElementById('hw-subject').value,
+                title: document.getElementById('hw-title').value,
+                due: document.getElementById('hw-due').value,
+                status: 'Pending'
+            };
+            DB.homework.push(hw);
+            addNotification(`New homework assigned: ${hw.title}`);
+            saveDB();
+            closeModal();
+            renderView();
+        }
+
+        function toggleHw(id) {
+            const hw = DB.homework.find(h => h.id === id);
+            hw.status = hw.status === 'Completed' ? 'Pending' : 'Completed';
+            addNotification(`Homework "${hw.title}" marked as ${hw.status}`);
+            saveDB();
+            renderView();
+        }
+
+        function deleteHw(id) {
+            DB.homework = DB.homework.filter(h => h.id !== id);
+            saveDB();
+            renderView();
+        }
+
+        // ============================================================
+        // NOTICES
+        // ============================================================
+        function renderNotices(el) {
+            el.innerHTML = `
+                    <div class="page-header">
+                        <div class="page-title">📢 <span>Notices</span></div>
+                        <button class="btn btn-primary" onclick="openNoticeModal()"><i class="fas fa-plus"></i> Post Notice</button>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;">
+                        ${DB.notices.map(n => `
+                            <div class="glass-card" style="border-left:4px solid ${n.priority === 'Urgent' ? 'var(--danger)' : n.priority === 'High' ? 'var(--warning)' : 'var(--accent2)'};">
+                                <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                                    <h4 style="margin-bottom:6px;font-size:16px;">${n.title}</h4>
+                                    <button class="btn btn-danger btn-sm" onclick="deleteNotice(${n.id})"><i class="fas fa-trash"></i></button>
+                                </div>
+                                <p style="font-size:14px;color:var(--text-muted);margin-bottom:12px;line-height:1.6;">${n.content}</p>
+                                <div style="display:flex;justify-content:space-between;align-items:center;">
+                                    <small style="color:var(--text-muted);">📅 ${n.date}</small>
+                                    ${n.priority ? `<span class="badge ${n.priority === 'Urgent' ? 'badge-danger' : 'badge-warning'}">${n.priority}</span>` : ''}
+                                </div>
+                            </div>
+                        `).join('') || '<div class="glass-card" style="text-align:center;padding:40px;color:var(--text-muted);">No notices posted yet. Click "Post Notice" to add one.</div>'}
+                    </div>
+                `;
+        }
+
+        function openNoticeModal() {
+            openModal(`
+                    <div class="modal-header"><h3 style="font-size:18px;font-weight:700;">📢 Post Notice</h3><button class="modal-close" onclick="closeModal()">&times;</button></div>
+                    <form onsubmit="saveNotice(event)">
+                        <div class="form-group"><label>Notice Title</label><input type="text" class="form-control" id="notice-title" required placeholder="e.g. Holiday Announcement"></div>
+                        <div class="form-group"><label>Content</label><textarea class="form-control" id="notice-content" rows="5" required placeholder="Write the full notice here..."></textarea></div>
+                        <div class="form-group"><label>Priority (optional)</label>
+                            <select class="form-control" id="notice-priority">
+                                <option value="">Normal</option>
+                                <option value="High">High</option>
+                                <option value="Urgent">Urgent</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:20px;justify-content:center;">Post Notice</button>
+                    </form>
+                `);
+        }
+
+        function saveNotice(e) {
+            e.preventDefault();
+            DB.notices.unshift({
+                id: Date.now(),
+                title: document.getElementById('notice-title').value,
+                content: document.getElementById('notice-content').value,
+                priority: document.getElementById('notice-priority').value || '',
+                date: new Date().toLocaleString()
+            });
+            addNotification("New notice posted");
+            saveDB();
+            closeModal();
+            renderView();
+        }
+
+        function deleteNotice(id) {
+            DB.notices = DB.notices.filter(n => n.id !== id);
+            saveDB();
+            renderView();
+        }
+
+        // ============================================================
+        // COPY CHECKING
+        // ============================================================
+        function renderCopies(el) {
+            el.innerHTML = `
+                    <div class="page-header">
+                        <div class="page-title">Copy Checking <span>Tracker</span></div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+                        ${Object.keys(DB.copyCheck).map(sub => `
+                            <div class="glass-card">
+                                <div class="card-header">
+                                    <div class="card-title">${sub}</div>
+                                    <select class="form-control" style="width:150px;" onchange="addCopyToTrack('${sub}', this.value)">
+                                        <option value="">Add Student</option>
+                                        ${DB.students.sort((a,b)=>a.roll-b.roll).map(s => `<option value="${s.id}">${s.roll}. ${s.name}</option>`).join('')}
+                                    </select>
+                                </div>
+                                <div style="margin-top:15px;">
+                                    <h5 style="color:var(--success);margin-bottom:10px;font-size:12px;"><i class="fas fa-check-circle"></i> Checked (${DB.copyCheck[sub].checked.length})</h5>
+                                    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:15px;min-height:30px;">
+                                        ${DB.copyCheck[sub].checked.map(id => {
+                                            const s = DB.students.find(st=> st.id == id);
+                                            return s ? `<span class="badge badge-success" style="cursor:pointer;padding:4px 12px;" onclick="moveCopy('${sub}', ${id}, 'toPending')">${s.roll}. ${s.name}</span>` : '';
+                                        }).join('') || '<span style="color:var(--text-muted);font-size:12px;padding:4px 0;">None</span>'}
+                                    </div>
+                                    <h5 style="color:var(--warning);margin-bottom:10px;font-size:12px;"><i class="fas fa-clock"></i> Pending (${DB.copyCheck[sub].pending.length})</h5>
+                                    <div style="display:flex;flex-wrap:wrap;gap:5px;min-height:30px;">
+                                        ${DB.copyCheck[sub].pending.map(id => {
+                                            const s = DB.students.find(st=> st.id == id);
+                                            return s ? `<span class="badge badge-warning" style="cursor:pointer;padding:4px 12px;" onclick="moveCopy('${sub}', ${id}, 'toChecked')">${s.roll}. ${s.name}</span>` : '';
+                                        }).join('') || '<span style="color:var(--text-muted);font-size:12px;padding:4px 0;">None</span>'}
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+        }
+
+        function addCopyToTrack(sub, id) {
+            if (!id) return;
+            id = parseInt(id);
+            const subData = DB.copyCheck[sub];
+            if (!subData) return;
+            if (!subData.pending.includes(id) && !subData.checked.includes(id)) {
+                subData.pending.push(id);
+                const s = DB.students.find(st => st.id === id);
+                if (s) addNotification(`${s.name}'s copy added to ${sub} pending`);
+                saveDB();
+                renderView();
+            } else {
+                const s = DB.students.find(st => st.id === id);
+                if (s) alert(`${s.name} is already in ${sub} list.`);
+            }
+            const select = document.querySelector(`select[onchange*="addCopyToTrack('${sub}')"]`);
+            if (select) select.value = '';
+        }
+
+        function moveCopy(sub, id, direction) {
+            const subData = DB.copyCheck[sub];
+            if (!subData) return;
+            if (direction === 'toChecked') {
+                subData.pending = subData.pending.filter(i => i !== id);
+                if (!subData.checked.includes(id)) subData.checked.push(id);
+            } else {
+                subData.checked = subData.checked.filter(i => i !== id);
+                if (!subData.pending.includes(id)) subData.pending.push(id);
+            }
+            saveDB();
+            renderView();
+        }
+
+        // ============================================================
+        // FEE MANAGEMENT (no amount, only status)
+        // ============================================================
+        function renderFee(el) {
+            // Generate a list of months from 2020-01 to 2030-12 for selector
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            const currentMonth = now.getMonth() + 1; // 1-12
+
+            let monthOptions = '';
+            for (let y = 2020; y <= 2030; y++) {
+                for (let m = 1; m <= 12; m++) {
+                    const val = `${y}-${String(m).padStart(2,'0')}`;
+                    const label = `${y} ${new Date(y, m-1).toLocaleString('default', { month:'long' })}`;
+                    const selected = (y === currentYear && m === currentMonth) ? 'selected' : '';
+                    monthOptions += `<option value="${val}" ${selected}>${label}</option>`;
+                }
+            }
+
+            el.innerHTML = `
+                    <div class="page-header">
+                        <div class="page-title">💰 Fee <span>Management</span></div>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                            <select class="form-control" style="width:200px;" id="fee-month-select" onchange="renderFeeTable()">
+                                ${monthOptions}
+                            </select>
+                            <button class="btn btn-success btn-sm" onclick="markAllFee('paid')"><i class="fas fa-check"></i> All Paid</button>
+                            <button class="btn btn-danger btn-sm" onclick="markAllFee('pending')"><i class="fas fa-times"></i> All Pending</button>
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Roll</th><th>Student</th><th>Status</th><th>Action</th></tr></thead>
+                                <tbody id="fee-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;">
+                        <div class="glass-card" style="flex:1;min-width:120px;text-align:center;padding:16px;">
+                            <div style="font-size:28px;font-weight:800;color:var(--success);" id="fee-paid-count">0</div>
+                            <div style="font-size:11px;color:var(--text-muted);">Submitted</div>
+                        </div>
+                        <div class="glass-card" style="flex:1;min-width:120px;text-align:center;padding:16px;">
+                            <div style="font-size:28px;font-weight:800;color:var(--danger);" id="fee-pending-count">0</div>
+                            <div style="font-size:11px;color:var(--text-muted);">Not Submitted</div>
+                        </div>
+                        <div class="glass-card" style="flex:1;min-width:120px;text-align:center;padding:16px;">
+                            <div style="font-size:28px;font-weight:800;color:var(--accent2);" id="fee-total-count">0</div>
+                            <div style="font-size:11px;color:var(--text-muted);">Total Students</div>
+                        </div>
+                    </div>
+                `;
+            renderFeeTable();
+        }
+
+        function renderFeeTable() {
+            const tbody = document.getElementById('fee-tbody');
+            if (!tbody) return;
+            const month = document.getElementById('fee-month-select').value;
+            if (!month) return;
+
+            // Ensure each student has a fee record for this month (default pending)
+            DB.students.forEach(s => {
+                const key = `${s.id}-${month}`;
+                if (!DB.feeRecords[key]) {
+                    DB.feeRecords[key] = { status: 'pending' };
+                }
+            });
+            saveDB();
+
+            let paidCount = 0, pendingCount = 0;
+
+            tbody.innerHTML = DB.students.sort((a, b) => a.roll - b.roll).map(s => {
+                const key = `${s.id}-${month}`;
+                const rec = DB.feeRecords[key] || { status: 'pending' };
+                if (rec.status === 'paid') paidCount++;
+                else pendingCount++;
+
+                const statusBadge = rec.status === 'paid' ? 'badge-fee-paid' : 'badge-fee-pending';
+                const statusText = rec.status === 'paid' ? '✅ Submitted' : '❌ Not Submitted';
+
+                return `
+                        <tr>
+                            <td>${s.roll}</td>
+                            <td>${s.name}</td>
+                            <td><span class="badge ${statusBadge}">${statusText}</span></td>
+                            <td>
+                                <button class="btn btn-sm ${rec.status === 'paid' ? 'btn-danger' : 'btn-success'}" onclick="toggleFeeStatus(${s.id}, '${month}')">
+                                    <i class="fas fa-${rec.status === 'paid' ? 'times' : 'check'}"></i>
+                                    ${rec.status === 'paid' ? 'Mark Pending' : 'Mark Submitted'}
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+            }).join('');
+
+            document.getElementById('fee-paid-count').textContent = paidCount;
+            document.getElementById('fee-pending-count').textContent = pendingCount;
+            document.getElementById('fee-total-count').textContent = DB.students.length;
+        }
+
+        function toggleFeeStatus(studentId, month) {
+            const key = `${studentId}-${month}`;
+            const rec = DB.feeRecords[key];
+            if (!rec) return;
+            if (rec.status === 'paid') {
+                rec.status = 'pending';
+                addNotification(`Fee marked pending for ${DB.students.find(s=>s.id===studentId)?.name || 'student'}`);
+            } else {
+                rec.status = 'paid';
+                addNotification(`Fee marked submitted for ${DB.students.find(s=>s.id===studentId)?.name || 'student'}`);
+            }
+            saveDB();
+            renderFeeTable();
+        }
+
+        function markAllFee(status) {
+            const month = document.getElementById('fee-month-select').value;
+            if (!month) return;
+            if (!confirm(`Mark all students as ${status === 'paid' ? 'Submitted' : 'Not Submitted'} for ${month}?`)) return;
+            DB.students.forEach(s => {
+                const key = `${s.id}-${month}`;
+                if (DB.feeRecords[key]) {
+                    DB.feeRecords[key].status = status;
+                } else {
+                    DB.feeRecords[key] = { status: status };
+                }
+            });
+            addNotification(`All students marked as ${status === 'paid' ? 'Submitted' : 'Not Submitted'} for ${month}`);
+            saveDB();
+            renderFeeTable();
+        }
+
+        // ============================================================
+        // SUBMISSIONS
+        // ============================================================
+        function renderSubmissions(el) {
+            el.innerHTML = `
+                    <div class="page-header">
+                        <div class="page-title">Student <span>Submissions</span></div>
+                    </div>
+                    <div class="glass-card">
+                        <h4 style="margin-bottom:15px;">Upload Homework / Document</h4>
+                        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+                            <select class="form-control" id="sub-student">
+                                <option value="">Select Student</option>
+                                ${DB.students.sort((a,b)=>a.roll-b.roll).map(s => `<option value="${s.id}">${s.roll}. ${s.name}</option>`).join('')}
+                            </select>
+                            <select class="form-control" id="sub-hw">
+                                <option value="General">General Document</option>
+                                ${DB.homework.map(h => `<option value="${h.id}">HW: ${h.title}</option>`).join('')}
+                            </select>
+                            <label class="btn btn-secondary" style="text-align:center;cursor:pointer;">
+                                <i class="fas fa-upload"></i> Choose File <input type="file" id="sub-file" style="display:none;" onchange="handleFileUpload(this)">
+                            </label>
+                        </div>
+                        <div id="file-preview" style="margin-top:10px;"></div>
+                        <button class="btn btn-primary" style="margin-top:15px;" onclick="submitFile()"><i class="fas fa-paper-plane"></i> Submit</button>
+                    </div>
+                    <div class="glass-card" style="margin-top:20px;">
+                        <div class="card-title">Submitted Files</div>
+                        <div class="table-wrap" style="margin-top:15px;">
+                            <table>
+                                <thead><tr><th>Student</th><th>Related To</th><th>File Name</th><th>Date</th><th>Action</th></tr></thead>
+                                <tbody>
+                                    ${DB.submissions.map(s => {
+                                        const st = DB.students.find(stu => stu.id === s.studentId);
+                                        return `
+                                        <tr>
+                                            <td>${st ? st.name : 'Unknown'}</td>
+                                            <td>${s.hwTitle}</td>
+                                            <td><i class="fas fa-file" style="color:var(--accent2);margin-right:5px;"></i>${s.fileName}</td>
+                                            <td>${s.date}</td>
+                                            <td>
+                                                ${s.fileData ? `<a href="${s.fileData}" download="${s.fileName}" class="btn btn-sm btn-success"><i class="fas fa-download"></i></a>` : ''}
+                                                <button class="btn btn-sm btn-danger" onclick="deleteSubmission(${s.id})"><i class="fas fa-trash"></i></button>
+                                            </td>
+                                        </tr>`;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+        }
+
+        let tempFileData = null;
+        let tempFileName = '';
+
+        function handleFileUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+            if (file.size > 1048576) {
+                alert("File size exceeds 1MB. Please upload a smaller file.");
+                return;
+            }
+            tempFileName = file.name;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                tempFileData = e.target.result;
+                document.getElementById('file-preview').innerHTML =
+                    `<div class="file-item"><i class="fas fa-file-alt"></i> ${file.name} <button class="btn btn-sm btn-danger" onclick="clearFile()"><i class="fas fa-times"></i></button></div>`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearFile() {
+            tempFileData = null;
+            tempFileName = '';
+            document.getElementById('file-preview').innerHTML = '';
+            document.getElementById('sub-file').value = '';
+        }
+
+        function submitFile() {
+            const studentId = parseInt(document.getElementById('sub-student').value);
+            const hwId = document.getElementById('sub-hw').value;
+
+            if (!studentId || !tempFileData) {
+                alert("Please select a student and a file.");
+                return;
+            }
+
+            let hwTitle = "General Document";
+            if (hwId !== "General") {
+                const hw = DB.homework.find(h => h.id == hwId);
+                if (hw) hwTitle = "HW: " + hw.title;
+            }
+
+            DB.submissions.push({
+                id: Date.now(),
+                studentId: studentId,
+                hwTitle: hwTitle,
+                fileName: tempFileName,
+                fileData: tempFileData,
+                date: new Date().toLocaleDateString()
+            });
+
+            const st = DB.students.find(s => s.id === studentId);
+            addNotification(`${st.name} submitted ${tempFileName}`);
+            tempFileData = null;
+            tempFileName = '';
+            saveDB();
+            renderView();
+        }
+
+        function deleteSubmission(id) {
+            DB.submissions = DB.submissions.filter(s => s.id !== id);
+            saveDB();
+            renderView();
+        }
+
+        // ============================================================
+        // REPORTS
+        // ============================================================
+        function renderReports(el) {
+            el.innerHTML = `
+                    <div class="page-header">
+                        <div class="page-title">Class <span>Reports</span></div>
+                        <button class="btn btn-secondary" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+                    </div>
+
+                    <div class="glass-card">
+                        <h3 style="margin-bottom:20px;">📊 Attendance Report</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Student</th><th>Days Present</th><th>Days Absent</th><th>Percentage</th></tr></thead>
+                                <tbody>
+                                    ${DB.students.sort((a,b)=>a.roll-b.roll).map(s => {
+                                        let p=0, a=0;
+                                        Object.values(DB.attendance).forEach(day => {
+                                            if(day[s.id] === 'present') p++;
+                                            else if(day[s.id] === 'absent') a++;
+                                        });
+                                        const total = p+a;
+                                        const per = total > 0 ? ((p/total)*100).toFixed(1) : '0.0';
+                                        return `<tr><td>${s.roll}. ${s.name}</td><td style="color:var(--success);">${p}</td><td style="color:var(--danger);">${a}</td><td><span class="badge ${per >= 75 ? 'badge-success' : 'badge-danger'}">${per}%</span></td></tr>`;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="glass-card" style="margin-top:20px;">
+                        <h3 style="margin-bottom:20px;">📚 Copy Checking Status</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Subject</th><th>Checked</th><th>Pending</th><th>Completion</th></tr></thead>
+                                <tbody>
+                                    ${Object.keys(DB.copyCheck).map(sub => {
+                                        const c = DB.copyCheck[sub].checked.length;
+                                        const p = DB.copyCheck[sub].pending.length;
+                                        const tot = c+p;
+                                        const per = tot > 0 ? ((c/tot)*100).toFixed(0) : '0';
+                                        return `<tr><td>${sub}</td><td style="color:var(--success);">${c}</td><td style="color:var(--warning);">${p}</td><td style="font-weight:700;">${per}%</td></tr>`;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+        }
+
+        // ============================================================
+        // CALENDAR
+        // ============================================================
+        function renderCalendar(el) {
+            const now = new Date();
+            const month = now.getMonth();
+            const year = now.getFullYear();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const firstDay = new Date(year, month, 1).getDay();
+
+            let calHtml = `<div class="page-header"><div class="page-title">📅 <span>Calendar</span></div></div>
+                          <div class="glass-card"><h3 style="margin-bottom:15px;">${now.toLocaleString('default', { month:'long', year:'numeric' })}</h3>
+                          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px;">`;
+
+            const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            dayNames.forEach(d => calHtml += `<div style="font-weight:600;color:var(--text-muted);padding:6px 0;">${d}</div>`);
+
+            for (let i = 0; i < firstDay; i++) calHtml += `<div></div>`;
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+                const hasEvent = DB.calendarEvents.some(e => e.date === dateStr);
+                calHtml += `<div style="padding:8px 4px;border-radius:8px;background:${hasEvent ? 'rgba(0,240,255,0.1)' : 'transparent'};border:1px solid ${hasEvent ? 'var(--accent2)' : 'var(--card-border)'};cursor:pointer;" onclick="openCalendarEventModal('${dateStr}')">
+                                ${d}${hasEvent ? ' <i class="fas fa-circle" style="color:var(--accent2);font-size:6px;vertical-align:middle;"></i>' : ''}
+                            </div>`;
+            }
+
+            calHtml += `</div></div>`;
+            el.innerHTML = calHtml;
+        }
+
+        function openCalendarEventModal(date) {
+            const events = DB.calendarEvents.filter(e => e.date === date);
+            openModal(`
+                    <div class="modal-header"><h3 style="font-size:18px;font-weight:700;">📌 ${date}</h3><button class="modal-close" onclick="closeModal()">&times;</button></div>
+                    <div style="margin-bottom:16px;">
+                        ${events.length ? events.map(e => `<div style="padding:8px 12px;background:rgba(0,240,255,0.05);border-radius:8px;margin-bottom:6px;border-left:3px solid var(--accent2);display:flex;justify-content:space-between;align-items:center;">
+                            <span>${e.text}</span>
+                            <button class="btn btn-danger btn-xs" onclick="deleteCalendarEvent(${e.id})"><i class="fas fa-trash"></i></button>
+                        </div>`).join('') : '<p style="color:var(--text-muted);">No events for this day.</p>'}
+                    </div>
+                    <form onsubmit="addCalendarEvent(event, '${date}')">
+                        <div class="form-group"><label>Add Event</label><input type="text" class="form-control" id="cal-event-text" placeholder="Write event..." required></div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Add Event</button>
+                    </form>
+                `);
+        }
+
+        function addCalendarEvent(e, date) {
+            e.preventDefault();
+            const text = document.getElementById('cal-event-text').value.trim();
+            if (!text) return;
+            DB.calendarEvents.push({ date, text, id: Date.now() });
+            addNotification(`Event added for ${date}`);
+            saveDB();
+            closeModal();
+            renderView();
+        }
+
+        function deleteCalendarEvent(id) {
+            DB.calendarEvents = DB.calendarEvents.filter(e => e.id !== id);
+            saveDB();
+            renderView();
+        }
+
+        // ============================================================
+        // NOTIFICATIONS
+        // ============================================================
+        function renderNotifications(el) {
+            el.innerHTML = `
+                    <div class="page-header">
+                        <div class="page-title"><span>Notifications</span></div>
+                        <button class="btn btn-danger btn-sm" onclick="clearAllNotifications()"><i class="fas fa-bell-slash"></i> Clear All</button>
+                    </div>
+                    <div class="glass-card">
+                        ${DB.notifications.length ? DB.notifications.map(n => `
+                            <div style="padding:12px 16px;border-bottom:1px solid var(--card-border);display:flex;justify-content:space-between;align-items:center;">
+                                <span>${n.msg}</span>
+                                <span style="font-size:10px;color:var(--text-muted);">${n.time}</span>
+                            </div>
+                        `).join('') : '<p style="color:var(--text-muted);text-align:center;padding:30px 0;">No notifications yet.</p>'}
+                    </div>
+                `;
+        }
+
+        function clearAllNotifications() {
+            DB.notifications = [];
+            saveDB();
+            renderView();
+        }
+
+        // ============================================================
+        // SETTINGS
+        // ============================================================
+        function renderSettings(el) {
+            const s = DB.settings;
+            el.innerHTML = `
+                    <div class="page-header"><div class="page-title"><span>Settings</span></div></div>
+                    <div class="glass-card">
+                        <form onsubmit="saveSettings(event)">
+                            <div class="form-group"><label>School Name</label><input type="text" class="form-control" id="set-school" value="${s.schoolName || ''}"></div>
+                            <div class="form-group"><label>Address</label><input type="text" class="form-control" id="set-address" value="${s.address || ''}"></div>
+                            <div class="form-group"><label>Class Name</label><input type="text" class="form-control" id="set-class" value="${s.className || '10th A'}"></div>
+                            <div class="form-group"><label>Teacher Name</label><input type="text" class="form-control" id="set-teacher" value="${s.teacher || ''}" placeholder="e.g. Reena Singh"></div>
+                            <div class="form-group"><label>Class Monitor</label><input type="text" class="form-control" id="set-monitor" value="${s.monitor || ''}"></div>
+                            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Save Settings</button>
+                        </form>
+                    </div>
+                    <div class="glass-card" style="margin-top:20px;">
+                        <h4 style="margin-bottom:10px;">Danger Zone</h4>
+                        <button class="btn btn-danger" onclick="resetAllData()"><i class="fas fa-trash-alt"></i> Reset All Data</button>
+                    </div>
+                `;
+        }
+
+        function saveSettings(e) {
+            e.preventDefault();
+            DB.settings.schoolName = document.getElementById('set-school').value || 'Vivekanand Shishu Kunj';
+            DB.settings.address = document.getElementById('set-address').value || 'NTPC Tanda, Ambedkar Nagar';
+            DB.settings.className = document.getElementById('set-class').value || '10th A';
+            DB.settings.teacher = document.getElementById('set-teacher').value || 'Reena I. Gh';
+            DB.settings.monitor = document.getElementById('set-monitor').value || 'Ansh Patel';
+
+            addNotification(`Settings updated! Teacher: ${DB.settings.teacher}`);
+            saveDB();
+            updateSidebar();
+            renderView();
+            closeModal();
+        }
+
+        function resetAllData() {
+            if (confirm("⚠️ This will permanently delete ALL data! Are you sure?")) {
+                if (confirm("Final confirmation: Reset everything?")) {
+                    localStorage.removeItem(DB_KEY);
+                    location.reload();
+                }
+            }
+        }
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        initDB();
+        createParticles();
+        updateNotifBadge();
+        renderView();
+
+        window.filterStudents = filterStudents;
+        window.openStudentModal = openStudentModal;
+        window.saveStudent = saveStudent;
+        window.deleteStudent = deleteStudent;
+        window.viewStudentProfile = viewStudentProfile;
+        window.previewProfilePic = previewProfilePic;
+        window.clearProfilePic = clearProfilePic;
+        window.toggleAtt = toggleAtt;
+        window.markAll = markAll;
+        window.saveAttendance = saveAttendance;
+        window.openHwModal = openHwModal;
+        window.saveHw = saveHw;
+        window.toggleHw = toggleHw; 
+        window.deleteHw = deleteHw;
+        window.openNoticeModal = openNoticeModal;
+        window.saveNotice = saveNotice;
+        window.deleteNotice = deleteNotice;
+        window.addCopyToTrack = addCopyToTrack;
+        window.moveCopy = moveCopy;
+        window.renderFeeTable = renderFeeTable;
+        window.toggleFeeStatus = toggleFeeStatus;
+        window.markAllFee = markAllFee;
+        window.handleFileUpload = handleFileUpload;
+        window.clearFile = clearFile;
+        window.submitFile = submitFile;
+        window.deleteSubmission = deleteSubmission;
+        window.openCalendarEventModal = openCalendarEventModal;
+        window.addCalendarEvent = addCalendarEvent;
+        window.deleteCalendarEvent = deleteCalendarEvent;
+        window.clearAllNotifications = clearAllNotifications;
+        window.saveSettings = saveSettings;
+        window.resetAllData = resetAllData;
+        window.closeModal = closeModal;
+        window.openModal = openModal;
+        window.toggleSidebar = toggleSidebar;
+        window.renderAttendanceRows = renderAttendanceRows;
+        window.renderStudentRows = renderStudentRows;
+        window.updateSidebar = updateSidebar;
+
+        console.log("✅ Vivekanand Shishu Kunj — Premium Class App Loaded");
+        console.log(`👥 ${DB.students.length} students.`);
+        console.log(`📢 ${DB.notices.length} notices.`);
+        console.log(`💰 ${Object.keys(DB.feeRecords).length} fee records.`);
+    </script>
+</body>
+</html>
